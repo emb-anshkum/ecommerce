@@ -1,0 +1,135 @@
+{
+  "brand": {
+    "name": "Verdora",
+    "tagline": "Fresh indoor plants, delivered with care.",
+    "logo": "/images/plant-1.png",
+    "pageTitle": "Verdora | Indoor Plant Store",
+    "copyright": "verdora © all rights reserved"
+  },
+  "currency": {
+    "prefix": "Rs. ",
+    "suffix": "/-",
+    "locale": "en-IN"
+  },
+  "nav": {
+    "links": [
+      { "label": "Home", "href": "/#home" },
+      { "label": "Plants", "href": "/#top-selling" },
+      { "label": "Checkout", "href": "/checkout" },
+      { "label": "Contact", "href": "#contact" }
+    ],
+    "openCart": "Open cart",
+    "toggleMenu": "Toggle menu"
+  },
+  "home": {
+    "hero": {
+      "title": "Breath Natureal",
+      "subtitle": "Bring nature home with handpicked indoor plants that purify the air and brighten every corner.",
+      "cta": { "label": "Explore", "href": "/#top-selling" },
+      "image": "/images/plant-4.png",
+      "imageAlt": "Featured plant"
+    },
+    "loading": "Loading plants...",
+    "retry": "Retry",
+    "sections": {
+      "trendy": "Our Trendy plants",
+      "topSelling": "Our Top Selling",
+      "reviews": "Customer Review",
+      "best": "Our Best o2"
+    },
+    "featured": [
+      { "productId": "2", "title": "For Small Decs Ai Plat" },
+      { "productId": "5", "title": "For Fresh Decs Ai Plat" }
+    ],
+    "bestPick": { "productId": "4", "title": "We Have Small And Best O2 Plants Collection's" },
+    "reviews": [
+      { "name": "Maxn Raval", "rating": 5, "text": "Healthy plants delivered in perfect condition. The packaging was excellent and the plant is thriving." },
+      { "name": "Venely K", "rating": 4, "text": "Beautiful collection and quick delivery. My living room looks so much fresher now." },
+      { "name": "Lii Thakur", "rating": 5, "text": "Great quality pots and plants. Customer support helped me choose the right plant for low light." }
+    ]
+  },
+  "product": {
+    "explore": "Explore",
+    "addToCart": "Add {name} to cart",
+    "added": "Added",
+    "outOfStock": "Out of stock"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty",
+    "close": "Close cart",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "remove": "Remove item",
+    "total": "Total",
+    "checkout": "Proceed to Checkout",
+    "clear": "Clear Cart"
+  },
+  "summary": {
+    "title": "Order Summary",
+    "qty": "Qty",
+    "shipping": "Shipping",
+    "shippingValue": "Free",
+    "total": "Total"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "shippingTitle": "Shipping Details",
+    "paymentLabel": "Payment",
+    "paymentValue": "Cash on Delivery",
+    "submit": "Place Order",
+    "loadingCart": "Loading cart...",
+    "placing": "Placing your order...",
+    "submitError": "Could not place your order. Please try again.",
+    "empty": {
+      "title": "Your cart is empty",
+      "text": "Add some plants before checking out.",
+      "cta": { "label": "Browse Plants", "href": "/#top-selling" }
+    },
+    "fields": [
+      { "name": "name", "label": "Full Name", "type": "text", "wide": true, "error": "Name is required" },
+      { "name": "email", "label": "Email", "type": "email", "inputMode": "email", "pattern": "^\\S+@\\S+\\.\\S+$", "error": "Enter a valid email" },
+      { "name": "phone", "label": "Phone", "type": "tel", "inputMode": "tel", "maxLength": 10, "pattern": "^\\d{10}$", "error": "Enter a 10 digit phone number" },
+      { "name": "address", "label": "Address", "type": "text", "wide": true, "error": "Address is required" },
+      { "name": "city", "label": "City", "type": "text", "error": "City is required" },
+      { "name": "pincode", "label": "Pincode", "type": "text", "inputMode": "numeric", "maxLength": 6, "pattern": "^\\d{6}$", "error": "Enter a 6 digit pincode" }
+    ]
+  },
+  "orderSuccess": {
+    "loading": "Confirming your order...",
+    "title": "Order Placed Successfully!",
+    "thanks": "Thank you, {name}. A confirmation has been sent to {email}.",
+    "orderId": "Order ID",
+    "status": "Status",
+    "deliverTo": "Deliver to",
+    "itemsTitle": "Items Ordered",
+    "continue": { "label": "Continue Shopping", "href": "/" },
+    "notFound": {
+      "title": "Order not found",
+      "missingId": "No order reference found.",
+      "loadError": "We could not load this order.",
+      "cta": { "label": "Back to Shop", "href": "/" }
+    }
+  },
+  "footer": {
+    "quickLinksTitle": "Quick Links",
+    "quickLinks": [
+      { "label": "Home", "href": "/#home" },
+      { "label": "Types Of Plants", "href": "/#top-selling" },
+      { "label": "Checkout", "href": "/checkout" },
+      { "label": "Privacy", "href": "#" }
+    ],
+    "socials": [
+      { "label": "FB", "href": "#" },
+      { "label": "TW", "href": "#" },
+      { "label": "LI", "href": "#" }
+    ],
+    "newsletterTitle": "For Every Update.",
+    "emailPlaceholder": "Enter Email",
+    "subscribe": "SUBSCRIBE",
+    "subscribed": "Thanks for subscribing!"
+  },
+  "errors": {
+    "loadProducts": "Failed to load products. Make sure the server is running."
+  }
+}

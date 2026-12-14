@@ -1,0 +1,86 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.reverse .image {
+  order: 2;
+}
+
+.image {
+  width: 100%;
+  height: clamp(17rem, 32vw, 31rem);
+  object-fit: contain;
+  background: var(--color-surface-soft);
+}
+
+.content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.content h3 {
+  margin: 0;
+  color: var(--color-forest-deep);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.content p {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-base);
+  line-height: 1.75;
+}
+
+.price {
+  color: var(--color-forest);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 700px) {
+  .card {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .reverse .image {
+    order: 0;
+  }
+
+  .image {
+    height: clamp(15rem, 68vw, 25rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .card {
+    padding: 1rem;
+  }
+
+  .actions {
+    width: 100%;
+  }
+}

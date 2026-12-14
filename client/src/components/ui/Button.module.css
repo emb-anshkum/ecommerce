@@ -1,0 +1,64 @@
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    color var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard);
+}
+
+.button:disabled {
+  opacity: 0.58;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.outline {
+  padding: 0.65rem 1.1rem;
+  border-color: var(--color-forest);
+  background: transparent;
+  color: var(--color-forest);
+}
+
+.outline:hover:not(:disabled) {
+  background: var(--color-forest);
+  color: var(--color-surface);
+}
+
+.solid {
+  padding: 0.7rem 1.25rem;
+  background: var(--color-forest);
+  color: var(--color-surface);
+}
+
+.solid:hover:not(:disabled) {
+  background: var(--color-forest-deep);
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-color: var(--color-border-strong);
+  background: transparent;
+  color: var(--color-forest);
+}
+
+.icon:hover:not(:disabled) {
+  border-color: var(--color-forest);
+  background: var(--color-forest);
+  color: var(--color-surface);
+}

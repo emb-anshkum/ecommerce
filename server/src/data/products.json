@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1",
+    "name": "Calathea Plant",
+    "description": "Vibrant patterned leaves, ideal for low light corners",
+    "price": 359,
+    "image": "/images/plant-1.png",
+    "stock": 15
+  },
+  {
+    "id": "2",
+    "name": "Peace Lily",
+    "description": "Air purifying indoor plant with glossy green foliage",
+    "price": 449,
+    "image": "/images/plant-2.png",
+    "stock": 20
+  },
+  {
+    "id": "3",
+    "name": "Mini Cactus",
+    "description": "Low maintenance desert plant in a terracotta pot",
+    "price": 299,
+    "image": "/images/plant-3.png",
+    "stock": 30
+  },
+  {
+    "id": "4",
+    "name": "Monstera Deliciosa",
+    "description": "Iconic split leaf plant for a bold tropical look",
+    "price": 799,
+    "image": "/images/plant-4.png",
+    "stock": 10
+  },
+  {
+    "id": "5",
+    "name": "Snake Plant",
+    "description": "Hardy O2 plant that thrives with minimal care",
+    "price": 399,
+    "image": "/images/plant-5.png",
+    "stock": 25
+  },
+  {
+    "id": "6",
+    "name": "Aloe Vera",
+    "description": "Soothing succulent with medicinal properties",
+    "price": 349,
+    "image": "/images/plant-6.png",
+    "stock": 18
+  }
+]
