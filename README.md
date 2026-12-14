@@ -7,7 +7,7 @@ Verdora is a full-stack plant storefront built for the Session 2 assignment. Cus
 
 ## Run locally
 
-Install Node.js 18 or newer and npm. From the repository root, run these commands in PowerShell:
+Install Node.js 22.13+ or 24 with npm 11. From the repository root, run these commands in PowerShell:
 
 ```powershell
 npm install

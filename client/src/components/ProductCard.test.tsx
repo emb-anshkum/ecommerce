@@ -1,3 +1,4 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import ProductCard from './ProductCard';
 import { useCart } from '@/store/cart';
@@ -14,11 +15,11 @@ const mockProduct = {
 describe('ProductCard Component', () => {
   beforeEach(() => {
     useCart.getState().clearCart();
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('renders product information and image', () => {
@@ -35,7 +36,7 @@ describe('ProductCard Component', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Add Test Product to cart/i }));
     act(() => {
-      jest.advanceTimersByTime(500);
+      vi.advanceTimersByTime(500);
     });
 
     expect(useCart.getState().getTotalItems()).toBe(1);
@@ -46,10 +47,10 @@ describe('ProductCard Component', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Add Test Product to cart/i }));
     act(() => {
-      jest.advanceTimersByTime(500);
+      vi.advanceTimersByTime(500);
     });
     act(() => {
-      jest.advanceTimersByTime(1200);
+      vi.advanceTimersByTime(1200);
     });
 
     const viewCartButton = screen.getByRole('button', { name: 'View Test Product in cart' });

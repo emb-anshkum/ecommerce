@@ -6,19 +6,22 @@ on:
   pull_request:
     branches: [main, develop]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        node-version: [18.x, 20.x]
+        node-version: [22.x, 24.x]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
@@ -26,6 +29,10 @@ jobs:
             package-lock.json
             client/package-lock.json
             server/package-lock.json
+
+      - name: Use npm 11 for Vitest peer dependencies
+        if: matrix.node-version == '22.x'
+        run: npm install -g npm@11
 
       - name: Install root dependencies
         run: npm ci
@@ -56,18 +63,15 @@ jobs:
 
   security:
     runs-on: ubuntu-latest
-
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: ['.', client, server]
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Run npm audit
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Audit locked dependencies
+        working-directory: ${{ matrix.directory }}
         run: npm audit --audit-level=moderate
-        continue-on-error: true
-
-      - name: Run client npm audit
-        run: cd client && npm audit --audit-level=moderate
-        continue-on-error: true
-
-      - name: Run server npm audit
-        run: cd server && npm audit --audit-level=moderate
-        continue-on-error: true

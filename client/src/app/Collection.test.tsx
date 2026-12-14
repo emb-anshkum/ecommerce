@@ -1,3 +1,4 @@
+import { beforeEach, expect, test } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import Collection from './Collection';
 

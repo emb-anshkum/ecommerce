@@ -53,7 +53,7 @@ router.get('/', async (req, res) => {
   try {
     const orders = await Order.find();
     res.json(orders);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'Failed to fetch orders' });
   }
 });
@@ -69,7 +69,7 @@ router.get('/:id', async (req, res) => {
       return res.status(404).json({ error: 'Order not found' });
     }
     res.json(order);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'Failed to fetch order' });
   }
 });
@@ -142,7 +142,7 @@ router.post('/', async (req, res) => {
 
     await order.save();
     res.status(201).json(order);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'Failed to create order' });
   }
 });
@@ -166,7 +166,7 @@ router.put('/:id', async (req, res) => {
     }
 
     res.json(order);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'Failed to update order' });
   }
 });
@@ -180,7 +180,7 @@ router.delete('/:id', async (req, res) => {
     }
 
     res.json({ message: 'Order deleted successfully' });
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'Failed to delete order' });
   }
 });
