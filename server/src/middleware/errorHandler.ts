@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 
-export const errorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
+export const errorHandler = (err: Error & { status?: number }, req: Request, res: Response, next: NextFunction) => {
+  if (res.headersSent) return next(err);
   console.error(err);
 
   if (err.name === 'ValidationError') {
@@ -16,7 +17,7 @@ export const errorHandler = (err: any, req: Request, res: Response, next: NextFu
   });
 };
 
-export const asyncHandler = (fn: Function) => {
+export const asyncHandler = (fn: (req: Request, res: Response, next: NextFunction) => unknown) => {
   return (req: Request, res: Response, next: NextFunction) => {
     Promise.resolve(fn(req, res, next)).catch(next);
   };

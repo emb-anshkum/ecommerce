@@ -33,7 +33,7 @@ const startServer = async () => {
     console.log(`✓ Health: http://localhost:${PORT}/health`);
   });
 
-  server.on('error', (err: any) => {
+  server.on('error', (err: NodeJS.ErrnoException) => {
     if (err.code === 'EADDRINUSE') {
       console.error(`✗ Port ${PORT} is already in use`);
       console.log('⚠ Trying alternate port...');
