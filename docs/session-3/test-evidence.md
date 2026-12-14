@@ -1,18 +1,20 @@
-# Local validation · 15 December 2026
+# Session 3 validation
 
-Windows, Node 20.17.0. Results summarized from the local runs.
+## GitHub Actions run #5
 
-| Command | Result |
-| --- | --- |
-| npm test --prefix client -- --runInBand | 2 suites, 10 tests passed |
-| npm test --prefix server -- --runInBand | 1 suite, 3 tests passed |
-| npm run lint | Exit 0. Five existing Next.js image optimization warnings. |
-| npm run build --prefix server | TypeScript compilation passed |
-| npm run build --prefix client | Passed in isolated client copy after the workspace build failed opening .next/trace with EPERM |
-| git diff --check | No whitespace errors |
+The [PR #2](https://github.com/emb-anshkum/ecommerce/pull/2) run summary supplied by Anshul showed success in 53 seconds.
 
-The isolated Next.js 14.2.35 build used the same source, public assets, configuration and installed dependencies without local environment files. It generated the homepage, checkout, order success and not-found routes.
+| Node.js | Client Vitest | Server Vitest |
+| --- | --- | --- |
+| 22.x | 10/10 | 3/3 |
+| 24.x | 10/10 | 3/3 |
+
+The same 13 tests ran twice. Five image optimization warnings appeared on each Node version, for ten annotations across the homepage, Cart, FeatureCard, OrderSummary and ProductCard.
+
+## Local verification after remediation
+
+On Windows with Node 24.24.0 and npm 11, both builds, lint checks and all 13 tests passed. Local npm audits reported zero vulnerabilities for the root, client and server lockfiles. The workflow now fails audits at moderate severity or above.
 
 [Collection tests](../../client/src/app/Collection.test.tsx) cover combined partial search, equal limits, one-sided bounds including zero, negative, malformed and over-precision prices, reversed ranges, no matches and reset. Existing product card and API tests also passed.
 
-Browser layout, keyboard navigation, checkout and bag persistence still need human verification. No remote CI run was performed. Hold the merge decision until the reviewer records results.
+Anshul confirmed search, filtering, reset, cart and checkout in the [human review](human-review.md). Keyboard navigation, specific viewport widths, cart persistence across refreshes and live MongoDB connectivity remain unconfirmed.
