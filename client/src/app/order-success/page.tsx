@@ -16,11 +16,7 @@ function OrderSuccessContent() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!orderId) {
-      setError('No order reference found.');
-      setLoading(false);
-      return;
-    }
+    if (!orderId) return;
     apiClient
       .get<Order>(`/orders/${orderId}`)
       .then(({ data }) => setOrder(data))
@@ -28,14 +24,14 @@ function OrderSuccessContent() {
       .finally(() => setLoading(false));
   }, [orderId]);
 
-  if (loading) return <Spinner size="lg" label="Confirming your order..." fullPage />;
+  if (orderId && loading) return <Spinner size="lg" label="Confirming your order..." fullPage />;
 
-  if (error || !order) {
+  if (!orderId || error || !order) {
     return (
       <main className={styles.page}>
         <div className={styles.card}>
           <h1>Order not found</h1>
-          <p className={styles.muted}>{error}</p>
+          <p className={styles.muted}>{orderId ? error : 'No order reference found.'}</p>
           <ButtonLink href="/">Back to Shop</ButtonLink>
         </div>
       </main>

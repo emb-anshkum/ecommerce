@@ -11,23 +11,25 @@ export function useProducts() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchProducts = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const response = await apiClient.get<Product[]>('/products');
-      setProducts(response.data);
-      useCart.getState().syncProducts(response.data);
-    } catch {
-      setError(content.errors.loadProducts);
-    } finally {
-      setLoading(false);
-    }
+  const fetchProducts = useCallback(() => {
+    return apiClient.get<Product[]>('/products')
+      .then(({ data }) => {
+        setProducts(data);
+        useCart.getState().syncProducts(data);
+      })
+      .catch(() => setError(content.errors.loadProducts))
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
     fetchProducts();
   }, [fetchProducts]);
 
-  return { products, loading, error, retry: fetchProducts };
+  function retry() {
+    setLoading(true);
+    setError(null);
+    return fetchProducts();
+  }
+
+  return { products, loading, error, retry };
 }

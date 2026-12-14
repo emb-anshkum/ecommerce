@@ -23,7 +23,7 @@ app.use('/api/orders', ordersRouter);
 const startServer = async () => {
   try {
     await connectDatabase();
-  } catch (error) {
+  } catch {
     console.log('⚠ Continuing without database connection');
   }
 

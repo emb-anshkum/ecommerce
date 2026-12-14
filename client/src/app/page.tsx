@@ -1,6 +1,6 @@
 'use client';
 
-import ProductCard from '@/components/ProductCard';
+import Collection from './Collection';
 import FeatureCard from '@/components/FeatureCard';
 import ReviewCard, { type Review } from '@/components/ReviewCard';
 import Button from '@/components/ui/Button';
@@ -222,18 +222,8 @@ export default function Home() {
                   <p className={styles.eyebrow}>EXPLORE THE COLLECTION &nbsp; / &nbsp; 03</p>
                   <h2 id="shop-heading">Bring some <em>green home.</em></h2>
                 </div>
-                <span className={styles.sectionSideNote}>
-                  {String(products.length).padStart(2, '0')} PLANTS TO DISCOVER
-                </span>
               </div>
-
-              <div className={styles.productGrid}>
-                {products.map((product) => (
-                  <div className={styles.productFrame} key={product.id}>
-                    <ProductCard product={product} />
-                  </div>
-                ))}
-              </div>
+              <Collection products={products} />
             </section>
 
             <aside className={styles.statement} aria-label="Our approach to indoor living">

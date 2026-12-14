@@ -64,7 +64,7 @@ router.get('/', async (req, res) => {
   try {
     const products = await Product.find();
     res.json(products.length ? products : mockProducts);
-  } catch (error) {
+  } catch {
     res.json(mockProducts);
   }
 });
@@ -80,7 +80,7 @@ router.get('/:id', async (req, res) => {
       return res.status(404).json({ error: 'Product not found' });
     }
     res.json(product);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'Failed to fetch product' });
   }
 });
@@ -107,7 +107,7 @@ router.post('/', async (req, res) => {
 
     await product.save();
     res.status(201).json(product);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'Failed to create product' });
   }
 });
@@ -126,7 +126,7 @@ router.put('/:id', async (req, res) => {
     }
 
     res.json(product);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'Failed to update product' });
   }
 });
@@ -140,7 +140,7 @@ router.delete('/:id', async (req, res) => {
     }
 
     res.json({ message: 'Product deleted successfully' });
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'Failed to delete product' });
   }
 });

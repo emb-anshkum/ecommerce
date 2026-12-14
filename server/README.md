@@ -4,7 +4,7 @@ The server is the Express and TypeScript API. It serves products and orders, val
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 22.13+ or 24 with npm 11
 - npm
 - MongoDB for persistent products and orders (optional for local development)
 
@@ -115,7 +115,7 @@ Run these from `server/`:
 | `npm run dev` | Start the TypeScript development server |
 | `npm run build` | Compile TypeScript into `dist/` |
 | `npm start` | Run the compiled server |
-| `npm test -- --runInBand` | Run Jest tests |
+| `npm test` | Run Vitest tests |
 | `npm run lint` | Run ESLint on `src/` |
 
 The root `npm run build`, `npm test`, and `npm run lint` scripts run the corresponding client and server commands.

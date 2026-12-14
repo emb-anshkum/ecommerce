@@ -4,7 +4,7 @@ The client is the Verdora storefront, built with Next.js 14, React 18, TypeScrip
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 22.13+ or 24 with npm 11
 - The API server running at `http://localhost:5000` (see [server README](../server/README.md))
 
 ## Setup
@@ -72,7 +72,7 @@ Run these from `client/`:
 | `npm run dev` | Start the Next.js development server |
 | `npm run build` | Create a production build |
 | `npm start` | Serve the production build |
-| `npm test -- --runInBand` | Run Jest and React Testing Library tests |
+| `npm test` | Run Vitest and React Testing Library tests |
 | `npm run lint` | Run `next lint` |
 
 The root `npm run build`, `npm test`, and `npm run lint` scripts run the corresponding client and server commands.

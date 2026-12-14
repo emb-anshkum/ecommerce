@@ -873,3 +873,43 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  align-items: end;
+  gap: 16px;
+  font-size: var(--text-sm);
+}
+
+.filters label { min-width: 0; }
+
+.filters input,
+.filters button {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-surface);
+  font-size: 1rem;
+  margin-top: 8px;
+}
+
+.filters button {
+  cursor: pointer;
+  background: var(--color-forest);
+  color: var(--color-paper);
+}
+
+.filters input[aria-invalid="true"] { border-color: var(--color-danger); }
+.priceError { color: var(--color-danger); }
+.priceError:empty { display: none; }
+.resultCount { margin: 20px 0; color: var(--color-forest); }
+
+@media (max-width: 760px) {
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters label:first-child,
+  .filters button { grid-column: 1 / -1; }
+}
